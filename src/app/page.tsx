@@ -7,11 +7,39 @@ import { Wifi, UtensilsCrossed, Waves, Car, ArrowRight, ArrowUpRight } from "luc
 import { Reveal, Stagger, staggerItem } from "@/components/reveal";
 import BookingWidget from "@/components/booking-widget";
 import FeatureRow from "@/components/feature-row";
-import CollageSection from "@/components/collage-section";
 import SplitConverge from "@/components/split-converge";
 import Testimonials from "@/components/testimonials";
 import SmoothScrollHero from "@/components/ui/smooth-scroll-hero";
+import {
+  Component as ParallaxFeatureSection,
+  type ParallaxFeatureSectionItem,
+} from "@/components/ui/parallax-scroll-feature-section";
 import { hotel, rooms } from "@/lib/content";
+
+const diningBeachSections: ParallaxFeatureSectionItem[] = [
+  {
+    id: "dining",
+    eyebrow: "Dining",
+    title: "Honest, regional, unhurried",
+    description:
+      "Our on-site restaurant keeps things simple and satisfying — relaxed, restaurant-quality meals for breakfast, lunch, and dinner, prepared with care and served at your pace.",
+    imageUrl: "/images/dining-deck.jpg",
+    ctaLabel: "Explore dining",
+    ctaHref: "/dining",
+    reverse: false,
+  },
+  {
+    id: "beach",
+    eyebrow: "The Shoreline",
+    title: "Steps from the Indian Ocean",
+    description:
+      "Warm sand, calm water, and an open horizon — the beach sits just beyond the property, close enough for a morning walk or a sunset you don't have to plan for.",
+    imageUrl: "/images/beach-lagoon.jpg",
+    ctaLabel: "View facilities",
+    ctaHref: "/facilities",
+    reverse: true,
+  },
+];
 
 const whyStay = [
   { icon: Wifi, label: "Free WiFi", text: "Fast, complimentary connectivity throughout the property." },
@@ -176,39 +204,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Restaurant */}
-      <CollageSection
-        eyebrow="Dining"
-        heading={
-          <>
-            Honest, regional,
-            <br />
-            unhurried
-          </>
-        }
-        paragraph="Our on-site restaurant keeps things simple and satisfying — relaxed, restaurant-quality meals for breakfast, lunch, and dinner, prepared with care and served at your pace."
-        ctaLabel="Explore dining"
-        ctaHref="/dining"
-        mainImage={{ src: "/images/dining-deck.jpg", alt: "Waterfront restaurant deck at sunset" }}
-        detailImage={{ src: "/images/dining-plate.jpg", alt: "Plated dish with wine" }}
-      />
-
-      {/* Beach */}
-      <CollageSection
-        eyebrow="The Shoreline"
-        heading={
-          <>
-            Steps from the
-            <br />
-            Indian Ocean
-          </>
-        }
-        paragraph="Warm sand, calm water, and an open horizon — the beach sits just beyond the property, close enough for a morning walk or a sunset you don't have to plan for."
-        ctaLabel="View facilities"
-        ctaHref="/facilities"
-        mainImage={{ src: "/images/beach-lagoon.jpg", alt: "Turquoise lagoon beach" }}
-        detailImage={{ src: "/images/beach-overwater.jpg", alt: "Overwater villas aerial view" }}
-        reverse
+      {/* Restaurant + Beach */}
+      <ParallaxFeatureSection
+        sections={diningBeachSections}
+        showIntro={false}
+        showOutro={false}
+        theme="light"
+        landingSpeed={0.35}
       />
 
       {/* Split converge */}
